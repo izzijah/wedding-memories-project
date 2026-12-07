@@ -1,0 +1,129 @@
+<div class="invite-cover" *ngIf="coverVisible" [class.is-open]="coverOpen" role="dialog" aria-modal="true" aria-label="Jemputan perkahwinan" (click)="openInvitation()">
+  <div class="cover-half cover-half--left" [style.background-image]="'linear-gradient(180deg, rgba(10, 32, 28, .58), rgba(10, 32, 28, .86)), url(' + wedding.heroImage + ')'"></div>
+  <div class="cover-half cover-half--right" [style.background-image]="'linear-gradient(180deg, rgba(10, 32, 28, .58), rgba(10, 32, 28, .86)), url(' + wedding.heroImage + ')'"></div>
+  <div class="cover-card">
+    <p class="cover-eyebrow">The wedding of</p>
+    <p class="cover-names">{{ wedding.couple }}</p>
+    <p class="cover-date">{{ coverDate }}</p>
+    <button #openButton class="cover-button" type="button" (click)="openInvitation()">Buka Jemputan</button>
+    <p class="cover-hint">Tekan untuk membuka</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero" [style.background-image]="'radial-gradient(ellipse 62% 52% at 50% 45%, rgba(8, 28, 24, .62), rgba(8, 28, 24, .30) 55%, rgba(8, 28, 24, 0) 78%), linear-gradient(180deg, rgba(17, 46, 41, .18), rgba(17, 46, 41, .84)), url(' + wedding.heroImage + ')'">
+    <div class="hero-content">
+      <p class="eyebrow">The beginning of forever</p>
+      <h1>{{ wedding.couple }}</h1>
+      <p class="hero-date">{{ wedding.dateLabel }}</p>
+      <a class="primary-button" href="#rsvp">Sahkan Kehadiran</a>
+    </div>
+    <div class="scroll-hint">scroll untuk melihat</div>
+  </section>
+
+  <section class="intro section-shell">
+    <p class="eyebrow">Dengan Penuh Kesyukuran, Kami</p>
+
+    <h2 class="invite-parents">Hamdan Bin Manaf<br>&amp;<br>Haslina Binti Md Dawi</h2>
+
+    <p class="invite-role">Menjemput</p>
+    <p class="invite-honorific">Dato' / Datin / Tuan / Puan / Encik / Cik serta keluarga</p>
+    <p class="invite-role">ke Majlis Perkahwinan</p>
+
+    <h2 class="invite-couple">Nurhafizah Binti Hamdan<br>&amp;<br>Muhammad Izryzza Nazrin Bin Jafni</h2>
+
+    <div class="countdown"><span>{{ countdown }}</span></div>
+  </section>
+
+  <section class="details section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Majlis kami</p>
+      <a class="calendar-button" [href]="googleCalendarUrl" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Simpan Tarikh
+      </a>
+      <p class="calendar-hint">Tambah ke Google Calendar</p>
+    </div>
+    <div class="detail-grid">
+      <article><span class="detail-number">01</span><h3>Tarikh & Masa</h3><p>{{ wedding.dateLabel }}<br>{{ wedding.timeLabel }}</p></article>
+      <article><span class="detail-number">02</span><h3>Lokasi</h3><p>{{ wedding.venue }}<br>{{ wedding.address }}</p><div *ngIf="wedding.mapsUrl || wedding.wazeUrl" class="links"><a *ngIf="wedding.mapsUrl" [href]="wedding.mapsUrl" target="_blank" rel="noreferrer">Google Maps</a><a *ngIf="wedding.wazeUrl" [href]="wedding.wazeUrl" target="_blank" rel="noreferrer">Waze</a></div></article>
+    </div>
+  </section>
+
+  <section class="tentative section-shell">
+    <div class="section-heading"><h2>Aturcara majlis</h2></div>
+    <ol class="timeline">
+      <li *ngFor="let item of wedding.tentative"><time>{{ item.time }}</time><span>{{ item.activity }}</span></li>
+    </ol>
+    <p class="timeline-note">Tentatif tertakluk kepada perubahan.</p>
+  </section>
+
+  <section class="gallery section-shell">
+    <div class="section-heading"><p class="eyebrow">Cerita kami</p><h2>Beberapa detik bahagia</h2></div>
+    <div class="gallery-grid"><img *ngFor="let image of wedding.gallery" [src]="image.src" [class.is-wide]="image.wide" alt="Kenangan pasangan" loading="lazy"></div>
+  </section>
+
+  <section *ngIf="wishes.length" class="wishes section-shell">
+    <div class="section-heading"><p class="eyebrow">Doa &amp; ucapan</p><h2>Ucapan Buat Pengantin</h2></div>
+    <div class="wishes-marquee" [class.is-animated]="wishes.length > 3">
+      <div class="wishes-track">
+        <article class="wish-card" *ngFor="let wish of wishes">
+          <p class="wish-message">“{{ wish.message }}”</p>
+          <p class="wish-name">{{ wish.name }}</p>
+        </article>
+        <ng-container *ngIf="wishes.length > 3">
+          <article class="wish-card" *ngFor="let wish of wishes" aria-hidden="true">
+            <p class="wish-message">“{{ wish.message }}”</p>
+            <p class="wish-name">{{ wish.name }}</p>
+          </article>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="rsvp section-shell">
+    <div class="section-heading"><p class="eyebrow">RSVP</p><h2>Adakah anda dapat hadir?</h2><p class="body-copy">Mohon sahkan kehadiran sebelum {{ wedding.rsvpDeadline }}.</p></div>
+    <div #successMessage *ngIf="submitted" class="success-message" tabindex="-1" role="status" aria-live="polite"><span>Terima kasih.</span><br>RSVP anda telah diterima. Kami tidak sabar untuk berjumpa anda!</div>
+    <form *ngIf="!submitted" [formGroup]="rsvpForm" (ngSubmit)="submitRsvp()" novalidate>
+      <label>Nama penuh<input formControlName="name" placeholder="Nama anda"><small *ngIf="rsvpForm.controls.name.touched && rsvpForm.controls.name.invalid">Sila masukkan nama.</small></label>
+      <label>Nombor telefon<input formControlName="phone" type="tel" placeholder="012 345 6789"><small *ngIf="rsvpForm.controls.phone.touched && rsvpForm.controls.phone.invalid">Sila masukkan nombor telefon.</small></label>
+      <fieldset><legend>Kehadiran</legend><label class="radio"><input formControlName="attending" [value]="true" type="radio"> Ya, saya akan hadir</label><label class="radio"><input formControlName="attending" [value]="false" type="radio"> Maaf, saya tidak dapat hadir</label></fieldset>
+      <label>Bilangan tetamu<input formControlName="pax" type="number" min="1" max="10"></label>
+      <label>Ucapan untuk pengantin<textarea formControlName="message" rows="4" placeholder="Tuliskan ucapan anda..."></textarea></label>
+      <p *ngIf="submitError" class="error-message">{{ submitError }}</p>
+      <button class="primary-button" type="submit" [disabled]="submitting">{{ submitting ? 'Menghantar...' : 'Hantar RSVP' }}</button>
+    </form>
+  </section>
+
+  <section class="contacts section-shell">
+    <p class="eyebrow">Pertanyaan</p>
+    <h2>Hubungi kami</h2>
+    <div class="contact-grid">
+      <a class="contact-card" *ngFor="let contact of wedding.contacts" [href]="'tel:' + contact.phone">
+        <span class="contact-name">{{ contact.name }}</span>
+        <span class="contact-phone">{{ contact.phone }}</span>
+      </a>
+    </div>
+  </section>
+
+  <audio #bgMusic *ngIf="wedding.musicUrl" [src]="wedding.musicUrl" loop preload="auto" (play)="musicPlaying = true" (pause)="musicPlaying = false"></audio>
+  <button *ngIf="wedding.musicUrl && coverOpen" class="music-toggle" [class.is-playing]="musicPlaying" type="button" (click)="toggleMusic()" [attr.aria-label]="musicPlaying ? 'Hentikan muzik' : 'Mainkan muzik'">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l9-1.8v11.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.6" cy="17.6" r="2.4" fill="currentColor"/><circle cx="15.6" cy="15.4" r="2.4" fill="currentColor"/></svg>
+  </button>
+
+  <footer><p>{{ wedding.shortCouple }}</p><span>Made By Izz Using AI Agent</span><button class="admin-link" type="button" (click)="adminOpen = !adminOpen">Pengurusan RSVP</button></footer>
+
+  <section *ngIf="adminOpen" class="admin-panel section-shell" id="admin">
+    <div class="section-heading"><p class="eyebrow">Privasi</p><h2>Pengurusan RSVP</h2><p class="body-copy">Masukkan admin token untuk melihat senarai tetamu.</p></div>
+    <form class="admin-login" (ngSubmit)="loadAdmin()"><label>Admin token<input name="adminToken" [(ngModel)]="adminToken" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit" [disabled]="adminLoading">{{ adminLoading ? 'Memuatkan...' : 'Log masuk' }}</button></form>
+    <p *ngIf="adminError" class="error-message">{{ adminError }}</p>
+    <div *ngIf="adminStats" class="admin-results">
+      <div class="stats"><article><strong>{{ adminStats.total }}</strong><span>Jawapan</span></article><article><strong>{{ adminStats.attending }}</strong><span>Hadir</span></article><article><strong>{{ adminStats.notAttending }}</strong><span>Tidak hadir</span></article><article><strong>{{ adminStats.guests }}</strong><span>Tetamu</span></article></div>
+      <button class="secondary-button" type="button" (click)="downloadCsv()">Muat turun CSV</button>
+      <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Telefon</th><th>Kehadiran</th><th>Tetamu</th><th>Ucapan</th></tr></thead><tbody><tr *ngFor="let entry of adminEntries"><td>{{ entry.name }}</td><td>{{ entry.phone }}</td><td>{{ entry.attending ? 'Hadir' : 'Tidak hadir' }}</td><td>{{ entry.pax }}</td><td>{{ entry.message }}</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
