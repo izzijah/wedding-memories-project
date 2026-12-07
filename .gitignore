@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Angular build
+frontend/dist/
+frontend/.angular/
+
+# Java build
+backend/target/
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
